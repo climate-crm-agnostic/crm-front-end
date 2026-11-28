@@ -67,8 +67,8 @@ export const Login = ({ className, ...props }) => {
 
             {/* Brand mark */}
             <div className="flex flex-col items-center gap-4">
-              <img src="/climate.svg" alt="Climate by CodeX" className="h-16 w-auto dark:hidden" />
-              <img src="/climate-dark.svg" alt="Climate by CodeX" className="h-16 w-auto hidden dark:block" />
+              <img src="/climate-crm.webp" alt="Climate CRM by CodeX" className="h-16 w-auto dark:hidden" />
+              <img src="/climate-crm-dark.webp" alt="Climate CRM by CodeX" className="h-16 w-auto hidden dark:block" />
               <div className="text-center">
                 <h1 className="font-heading text-3xl font-bold tracking-tight" style={{ color: "var(--foreground)", lineHeight: 1.15 }}>
                   Welcome back
