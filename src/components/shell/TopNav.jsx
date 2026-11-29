@@ -13,6 +13,16 @@ import { AI_PATH, AI_SHORT } from "@/lib/brand";
 
 const TAB_GAP = 4; // gap-1 between tabs
 
+// Shortcut label for the search box: ⌘K on Apple devices, Ctrl K elsewhere.
+const IS_APPLE = typeof navigator !== "undefined" && /Mac|iPhone|iPad/i.test(navigator.platform || navigator.userAgent);
+const SEARCH_KEYS = IS_APPLE ? "⌘K" : "Ctrl K";
+
+// Search box: soft lime in light mode; a neutral field in dark mode so the text stays readable.
+const searchBox =
+    "cursor-pointer rounded-full outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring " +
+    "bg-[color-mix(in_srgb,#60d805_18%,transparent)] text-[var(--secondary-text)] hover:bg-[color-mix(in_srgb,#60d805_30%,transparent)] " +
+    "dark:border dark:border-white/10 dark:bg-white/5 dark:text-muted-foreground dark:hover:bg-white/10 dark:hover:text-foreground";
+
 // Quick-create entries, filtered by the same permissions as the menu.
 const NEW_ITEMS = [
     { label: "Lead", url: "/lead/new", permission: "app.add_lead" },
@@ -154,14 +164,14 @@ export function TopNav({ onOpenSearch }) {
             <div className={`flex-1 ${items.length > 1 ? "md:hidden" : ""}`} />
 
             <button
-                type="button" onClick={onOpenSearch} aria-label="Search pages (Command K)"
-                className="hidden h-10 min-w-[220px] cursor-pointer items-center gap-2 rounded-full bg-[color-mix(in_srgb,#60d805_18%,transparent)] px-4 text-sm text-[var(--secondary-text)] outline-none transition-colors hover:bg-[color-mix(in_srgb,#60d805_30%,transparent)] focus-visible:ring-2 focus-visible:ring-ring 2xl:flex"
+                type="button" onClick={onOpenSearch} aria-label={`Search pages (${IS_APPLE ? "Command K" : "Control K"})`}
+                className={`hidden h-10 min-w-[220px] items-center gap-2 px-4 text-sm 2xl:flex ${searchBox}`}
             >
                 <Search className="size-4" />
                 <span className="flex-1 text-left">Search</span>
-                <kbd className="rounded-md border bg-card px-1.5 text-xs">⌘K</kbd>
+                <kbd className="rounded-md border bg-card px-1.5 py-0.5 font-sans text-[11px] font-semibold text-muted-foreground">{SEARCH_KEYS}</kbd>
             </button>
-            <button type="button" onClick={onOpenSearch} aria-label="Search pages" className="grid h-10 w-10 cursor-pointer place-items-center rounded-full bg-[color-mix(in_srgb,#60d805_18%,transparent)] text-[var(--secondary-text)] outline-none transition-colors hover:bg-[color-mix(in_srgb,#60d805_30%,transparent)] focus-visible:ring-2 focus-visible:ring-ring 2xl:hidden">
+            <button type="button" onClick={onOpenSearch} aria-label="Search pages" className={`grid h-10 w-10 place-items-center 2xl:hidden ${searchBox}`}>
                 <Search className="size-[18px]" strokeWidth={2.2} />
             </button>
 
