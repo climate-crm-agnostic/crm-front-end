@@ -169,7 +169,7 @@ export function TopNav({ onOpenSearch }) {
             >
                 <Search className="size-4" />
                 <span className="flex-1 text-left">Search</span>
-                <kbd className="rounded-md border bg-card px-1.5 py-0.5 font-sans text-[11px] font-semibold text-muted-foreground">{SEARCH_KEYS}</kbd>
+                <kbd className="rounded-md border bg-card px-1.5 py-0.5 font-sans text-xs font-semibold text-muted-foreground">{SEARCH_KEYS}</kbd>
             </button>
             <button type="button" onClick={onOpenSearch} aria-label="Search pages" className={`grid h-10 w-10 place-items-center 2xl:hidden ${searchBox}`}>
                 <Search className="size-[18px]" strokeWidth={2.2} />
