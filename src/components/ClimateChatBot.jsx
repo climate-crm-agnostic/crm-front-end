@@ -11,6 +11,7 @@ import {
 import { formatDateTz } from "../utils/tz";
 import { sendMessage, getConversations, getConversation, renameConversation, deleteConversation } from "../services/aiService";
 import { AI_NAME } from "@/lib/brand";
+import CxaiLogo from "@/components/CxaiLogo";
 
 // Palette for charts (olive-forward, matches the brand).
 const CHART_COLORS = ["#5E6A43", "#B0592E", "#2f9e3a", "#9b7a2e", "#4a5535", "#C9A227", "#6b6560", "#3CC647"];
@@ -442,8 +443,8 @@ export const ClimateChatBot = () => {
                             <div style={{ flex: 1, overflowY: "auto", padding: "12px 14px" }}>
                                 {messages.length === 0 && (
                                     <div style={{ textAlign: "center", color: "var(--muted-foreground)", fontSize: 12, marginTop: 40 }}>
-                                        <BotIcon size={32} />
-                                        <p style={{ marginTop: 8 }}>Hi! I'm <strong>{AI_NAME}</strong>.<br />Ask me anything about your CRM data.</p>
+                                        <div className="flex justify-center"><CxaiLogo className="h-16" alt={`Hi! I'm ${AI_NAME}.`} /></div>
+                                        <p style={{ marginTop: 10 }}>Ask me anything about your CRM data.</p>
                                     </div>
                                 )}
                                 {messages.map((m, i) => (

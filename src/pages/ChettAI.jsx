@@ -11,6 +11,7 @@ import {
     renameConversation, deleteConversation,
 } from "../services/aiService";
 import { AI_NAME } from "@/lib/brand";
+import CxaiLogo from "@/components/CxaiLogo";
 import { Link } from "react-router-dom";
 import { useCreditsAdminAccess, useKnowledgeAccess } from "@/hooks/useMenu";
 import { useAuth } from "@/context/AuthContext";
@@ -604,7 +605,7 @@ export const ChettAI = () => {
                         padding: "14px 16px 10px",
                         borderBottom: "1px solid var(--border)",
                     }}>
-                        <span style={{ fontWeight: 700, fontSize: 15 }}>{AI_NAME}</span>
+                        <CxaiLogo className="h-10" />
                         {hasKnowledge && (
                             <div style={{ display: "flex", gap: 4, marginTop: 8, padding: 3, borderRadius: 999, background: "var(--muted)" }}>
                                 {[["chett", "CRM data"], ["knowledge", "Company knowledge"]].map(([key, label]) => (
@@ -779,9 +780,7 @@ export const ChettAI = () => {
                     <div style={{ flex: 1, overflowY: "auto", padding: "24px" }}>
                         {messages.length === 0 && (
                             <div style={{ display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", height: "100%", gap: 10, color: "var(--muted-foreground)" }}>
-                                <p style={{ fontWeight: 700, fontSize: 20, color: "var(--foreground)" }}>
-                                    Hi! I'm {AI_NAME}.
-                                </p>
+                                <CxaiLogo className="h-24" alt={`Hi! I'm ${AI_NAME}.`} />
                                 <p style={{ fontSize: 14 }}>
                                     {isKnowledge ? "Ask me anything about your company's documents, recordings and images." : "Ask me anything about your CRM data."}
                                 </p>
