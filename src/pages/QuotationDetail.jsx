@@ -454,7 +454,7 @@ export const QuotationDetail = () => {
                 open={showSendModal}
                 onClose={() => setShowSendModal(false)}
                 to={recipientEmail}
-                subject={`Quotation ${quotationNumber} from Climate by CodeX`}
+                subject={`Quotation ${quotationNumber} from Climate CRM`}
                 lead={lead?.id}
                 quotation={id !== "new" ? id : null}
                 attachment={pendingAttachment}

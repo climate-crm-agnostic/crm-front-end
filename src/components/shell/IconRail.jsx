@@ -30,7 +30,7 @@ export function IconRail() {
                 {/* Full logo with its byline, no box; the dark file swaps in for dark mode. It is 56px wide in a
                     rail with 70px inside its border: at 64px the artwork (which fills its whole viewBox) touched
                     the rounded border and looked cut off. */}
-                <Link to="/" aria-label="Climate by CodeX Academy Technologies — home" className="mb-1.5 block px-2">
+                <Link to="/" aria-label="Climate CRM — home" className="mb-1.5 block px-2">
                     <img src="/climate-crm.webp" alt="" className="w-14 h-auto dark:hidden" />
                     <img src="/climate-crm-dark.webp" alt="" className="w-14 h-auto hidden dark:block" />
                 </Link>

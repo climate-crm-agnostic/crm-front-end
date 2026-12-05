@@ -136,7 +136,7 @@ export const InvoicePDF = ({ invoice, client, contact, lineItems, payments }) =>
                 {/* Header */}
                 <View style={styles.header}>
                     <View style={styles.brand}>
-                        <Text style={styles.brandName}>Climate by CodeX</Text>
+                        <Text style={styles.brandName}>Climate CRM</Text>
                         <Text style={styles.brandSub}>CRM Platform</Text>
                     </View>
                     <View style={styles.invoiceMeta}>
@@ -262,7 +262,7 @@ export const InvoicePDF = ({ invoice, client, contact, lineItems, payments }) =>
 
                 {/* Footer */}
                 <View style={styles.footer} fixed>
-                    <Text style={styles.footerText}>Climate by CodeX — climatebycodex.com</Text>
+                    <Text style={styles.footerText}>Climate CRM — climatebycodex.com</Text>
                     <Text style={styles.footerText} render={({ pageNumber, totalPages }) => `Page ${pageNumber} of ${totalPages}`} />
                 </View>
             </Page>

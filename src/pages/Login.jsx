@@ -67,8 +67,8 @@ export const Login = ({ className, ...props }) => {
 
             {/* Brand mark */}
             <div className="flex flex-col items-center gap-4">
-              <img src="/climate-crm.webp" alt="Climate CRM by CodeX" className="h-16 w-auto dark:hidden" />
-              <img src="/climate-crm-dark.webp" alt="Climate CRM by CodeX" className="h-16 w-auto hidden dark:block" />
+              <img src="/climate-crm.webp" alt="Climate CRM" className="h-16 w-auto dark:hidden" />
+              <img src="/climate-crm-dark.webp" alt="Climate CRM" className="h-16 w-auto hidden dark:block" />
               <div className="text-center">
                 <h1 className="font-heading text-3xl font-bold tracking-tight" style={{ color: "var(--foreground)", lineHeight: 1.15 }}>
                   Welcome back
@@ -272,7 +272,7 @@ export const Login = ({ className, ...props }) => {
             )}
 
             <p className="text-center text-xs" style={{ color: "var(--muted-foreground)" }}>
-              © {new Date().getFullYear()} Codex Technologies
+              © {new Date().getFullYear()} Climate CRM
             </p>
           </div>
         </div>
@@ -301,7 +301,7 @@ export const Login = ({ className, ...props }) => {
               style={{ backgroundColor: "rgba(37,91,1,0.2)", border: "1px solid rgba(37,91,1,0.4)", color: "var(--primary-text)" }}
             >
               <span className="h-1.5 w-1.5 rounded-full animate-pulse" style={{ backgroundColor: "var(--accent)" }} />
-              Climate by CodeX
+              Climate CRM
             </div>
 
             {/* Hero heading */}
@@ -343,7 +343,7 @@ export const Login = ({ className, ...props }) => {
                 "Technology that takes your business to the next level."
               </blockquote>
               <p className="text-xs mt-2 font-semibold uppercase tracking-widest" style={{ color: "var(--primary-text)" }}>
-                — Climate by CodeX
+                — Climate CRM
               </p>
             </div>
           </div>

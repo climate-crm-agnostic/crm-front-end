@@ -48,7 +48,7 @@ export const PlanExpired = () => {
         </a>
 
         <p className="text-xs" style={{ color: "var(--border)" }}>
-          © {new Date().getFullYear()} Codex Technologies
+          © {new Date().getFullYear()} Climate CRM
         </p>
       </div>
     </div>

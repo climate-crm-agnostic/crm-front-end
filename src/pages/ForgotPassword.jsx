@@ -36,7 +36,7 @@ export const ForgotPassword = () => {
         <div className="min-h-screen flex items-center justify-center bg-background px-4">
             <div className="w-full max-w-sm space-y-6">
                 <div className="text-center">
-                    <img src="/climate-crm.webp" alt="Climate CRM by CodeX" className="mx-auto h-14 w-auto" />
+                    <img src="/climate-crm.webp" alt="Climate CRM" className="mx-auto h-14 w-auto" />
                     <p className="text-muted-foreground text-sm mt-1">Reset your password</p>
                 </div>
 
