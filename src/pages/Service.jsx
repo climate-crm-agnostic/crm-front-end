@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef } from "react";
+import { buildCardSummary } from "../utils/attributeColumns";
 import { useNavigate } from "react-router-dom";
 import { RowActions } from "../components/Table";
 import { TableSummary } from "../components/TableSummary";
@@ -222,7 +223,7 @@ export const Service = () => {
         <div className="flex items-center justify-between gap-3 rounded-lg p-4 transition-colors bg-background border border-border">
             <div className="min-w-0 cursor-pointer" onClick={() => handleEdit(service)}>
                 <p className="text-sm font-semibold truncate text-foreground">{service.name}</p>
-                <p className="text-xs mt-0.5 truncate text-muted-foreground">{clientNameOf(service) || "—"}</p>
+                <p className="text-xs mt-0.5 truncate text-muted-foreground">{[clientNameOf(service) || "—", buildCardSummary(attributes, service)].filter(Boolean).join(" · ")}</p>
             </div>
             <div className="flex items-center gap-4 shrink-0">
                 {service.status && (

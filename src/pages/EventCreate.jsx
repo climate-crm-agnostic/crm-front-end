@@ -43,7 +43,7 @@ const fmt24 = (localStr) => {
 const STEPS = [
     "Pipeline",
     "Event details",
-    "Attendees",       // "Participantes"
+    "Attendees",
     "Preview",
     "Confirm",
 ];
@@ -535,7 +535,7 @@ export const EventCreate = () => {
                     <div className="space-y-5">
                         <div className="flex items-start justify-between gap-4">
                             <div className="min-w-0">
-                                <p className="text-sm font-semibold" style={{ color: "var(--foreground)" }}>Participantes / Attendees</p>
+                                <p className="text-sm font-semibold" style={{ color: "var(--foreground)" }}>Attendees</p>
                                 <p className="text-xs" style={{ color: "#9b948e" }}>Add manually or upload an Excel file. At least one is required.</p>
                             </div>
                             <button

@@ -1,10 +1,10 @@
 import React, { useState, useEffect } from "react";
+import { buildAttributeColumns } from "../utils/attributeColumns";
 import { useNavigate } from "react-router-dom";
 import { Table } from "../components/Table";
 import { Button } from "../components/ui/button";
 import { Plus, Truck } from "lucide-react";
 import { getSuppliers, deleteSupplier, getSupplierAttributes } from "../services/supplierService";
-import { AttributeValueCell } from "../components/attributes/AttributeValueCell";
 import Swal from "sweetalert2";
 
 import { PageHeader } from "@/components/PageHeader";
@@ -43,11 +43,7 @@ export const Supplier = () => {
             setAttributes(attributesData);
 
             // Dynamic columns from attributes
-            const dynamicColumns = attributesData.map(attr => ({
-                key: attr.name,
-                label: attr.label,
-                render: (value) => <AttributeValueCell attr={attr} value={value} />,
-            }));
+            const dynamicColumns = buildAttributeColumns(attributesData);
 
             setColumns([...staticColumns, ...dynamicColumns]);
 

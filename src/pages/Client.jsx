@@ -5,7 +5,7 @@ import { TableSummary } from "../components/TableSummary";
 import { Button } from "../components/ui/button";
 import { Plus, Download, Upload, X, CheckCircle, AlertCircle, Building2 } from "lucide-react";
 import { getClients, deleteClient, getClientAttributes, importClientsFromExcel, exportClientsExcel } from "../services/clientService";
-import { formatAttributeValue } from "../utils/attributeTypes";
+import { buildCardSummary } from "../utils/attributeColumns";
 import { buildFilterParams } from "../utils/attributeFilters";
 import { AttributeFilterBar } from "../components/attributes/AttributeFilterBar";
 import { saveAs } from "file-saver";
@@ -146,14 +146,11 @@ export const Client = () => {
         { label: "Total clients", value: clients.length },
     ];
 
-    // Up to two dropdown-type attributes, used as the card subtitle.
+    // With no field switched on as "Column in tables", the card shows up to two dropdown fields.
     const groupableAttrs = attributes.filter(a => a.type === 'list').slice(0, 2);
 
     const renderClientCard = (client) => {
-        const subtitle = groupableAttrs
-            .map(a => formatAttributeValue(a, client[a.name]))
-            .filter(Boolean)
-            .join(" · ");
+        const subtitle = buildCardSummary(attributes, client, groupableAttrs);
         return (
             <div className="flex items-center justify-between gap-3 rounded-lg p-4 transition-colors bg-background border border-border">
                 <div className="min-w-0 cursor-pointer" onClick={() => handleEdit(client)}>

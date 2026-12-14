@@ -377,7 +377,7 @@ function ValidationRuleManager({ pipeline }) {
                         </div>
 
                         <p style={{ fontSize: "11px", fontWeight: 600, color: INK, marginBottom: "6px", fontFamily: FONT }}>
-                            Conditions (must all be true for a lead to reach this stage)
+                            Conditions ({form.condition_logic === "OR" ? "at least one must be" : "must all be"} true for a lead to reach this stage)
                         </p>
 
                         <datalist id={`field-suggestions-${pipeline.id}`}>

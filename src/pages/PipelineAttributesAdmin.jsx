@@ -54,7 +54,7 @@ const TypePill = ({ type }) => {
     );
 };
 
-const Modal = ({ isOpen, children, onClose }) => {
+const Modal = ({ isOpen, children }) => {
     if (!isOpen) return null;
     return (
         <div
@@ -68,7 +68,6 @@ const Modal = ({ isOpen, children, onClose }) => {
             >
                 {children}
             </div>
-            <div className="absolute inset-0 -z-10" onClick={onClose} />
         </div>
     );
 };
@@ -434,7 +433,7 @@ export const PipelineAttributesAdmin = () => {
                 </div>
             </div>
 
-            <Modal isOpen={isModalOpen} onClose={() => { setIsModalOpen(false); setEditingAttribute(null); }}>
+            <Modal isOpen={isModalOpen}>
                 <AttributeForm
                     entity={currentPipeline?.name}
                     onSubmit={handleCreateOrUpdate}

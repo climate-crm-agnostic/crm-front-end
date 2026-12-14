@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef } from "react";
+import { buildAttributeColumns } from "../utils/attributeColumns";
 import { useNavigate } from "react-router-dom";
 import { Table } from "../components/Table";
 import { Button } from "../components/ui/button";
@@ -64,10 +65,7 @@ export const Contact = () => {
             setAttributes(attributesData);
 
             // Dynamic columns from attributes
-            const dynamicColumns = attributesData.map(attr => ({
-                key: attr.name,
-                label: attr.label
-            }));
+            const dynamicColumns = buildAttributeColumns(attributesData);
 
             setColumns([...staticColumns, ...dynamicColumns]);
 

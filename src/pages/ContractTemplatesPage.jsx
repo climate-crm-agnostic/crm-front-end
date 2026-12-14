@@ -20,6 +20,12 @@ import Swal from "sweetalert2";
  * older version all live inside the editor (ContractTemplateEditPage), not
  * here.
  */
+// The editor saves roles in `signers`; `default_signer_roles` is the older field.
+const signerRolesOf = (template) => {
+    const roles = (template.signers || []).map((signer) => signer.role_label).filter(Boolean);
+    return roles.length ? roles : template.default_signer_roles || [];
+};
+
 export const ContractTemplatesPage = () => {
     const { pipelineId } = useParams();
     const navigate = useNavigate();
@@ -182,7 +188,7 @@ export const ContractTemplatesPage = () => {
                                 </div>
 
                                 <p className="text-xs text-muted-foreground">
-                                    {(t.default_signer_roles || []).join(", ") || "No default signer roles"}
+                                    {signerRolesOf(t).join(", ") || "No signer roles"}
                                 </p>
                             </div>
 

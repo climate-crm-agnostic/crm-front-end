@@ -2,8 +2,7 @@ import React, { useEffect, useState } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import {
     createCatalogueItem, updateCatalogueItem, getCatalogueItemById,
-    getCatalogueItemAttributes, catalogueItemGallery, deleteCatalogueVariant,
-    getPriceTiers, createPriceTier, deletePriceTier
+    getCatalogueItemAttributes, catalogueItemGallery, deleteCatalogueVariant
 } from "../services/catalogueService";
 import { getCategories } from "../services/categoryService";
 import { getInventoryItems } from "../services/inventoryService";
@@ -59,12 +58,6 @@ export const CatalogueitemDetail = () => {
     const [variants, setVariants] = useState([]);
     const [variantModal, setVariantModal] = useState({ open: false, variant: null });
 
-    // Price Tiers
-    const [priceTiers, setPriceTiers] = useState([]);
-    const [newTierName, setNewTierName] = useState("");
-    const [newTierQty, setNewTierQty] = useState("");
-    const [newTierPrice, setNewTierPrice] = useState("");
-
     // UI state
     const [loading, setLoading] = useState(false);
     const [fetching, setFetching] = useState(!isNew);
@@ -78,7 +71,6 @@ export const CatalogueitemDetail = () => {
 
                 if (!isNew) {
                     await fetchItemData(id);
-                    await fetchTiers(id);
                 } else {
                     setDynamicData({});
                 }
@@ -136,15 +128,6 @@ export const CatalogueitemDetail = () => {
         } catch (err) {
             console.error("Error fetching item", err);
             setError("Failed to load item details.");
-        }
-    };
-
-    const fetchTiers = async (itemId) => {
-        try {
-            const data = await getPriceTiers(itemId);
-            setPriceTiers(data);
-        } catch (err) {
-            console.error("Error fetching price tiers", err);
         }
     };
 
@@ -215,63 +198,6 @@ export const CatalogueitemDetail = () => {
             setError(`Failed to delete variant. ${err.message}`);
         }
     };
-
-    // --- Price Tier Management ---
-    const handleAddTier = async () => {
-        if (!newTierName || !newTierQty || !newTierPrice) return;
-
-        const payload = {
-            catalogue_item: id,
-            name: newTierName,
-            min_quantity: parseInt(newTierQty),
-            price: newTierPrice,
-            attributes: {}
-        };
-
-        try {
-            await createPriceTier(id, payload);
-            setNewTierName("");
-            setNewTierQty("");
-            setNewTierPrice("");
-            fetchTiers(id);
-        } catch (err) {
-            console.error("Error adding tier", err);
-            setError("Failed to add price tier.");
-        }
-    };
-
-    const handleDeleteTier = async (tier) => {
-        const result = await Swal.fire({
-            title: 'Delete Tier?',
-            text: "You won't be able to revert this!",
-            icon: 'warning',
-            showCancelButton: true,
-            confirmButtonColor: '#3085d6',
-            cancelButtonColor: '#d33',
-            confirmButtonText: 'Yes, delete it!'
-        });
-
-        if (result.isConfirmed) {
-            try {
-                await deletePriceTier(id, tier.id);
-                fetchTiers(id);
-                Swal.fire('Deleted!', 'Tier has been deleted.', 'success');
-            } catch (error) {
-                console.error("Error deleting tier", error);
-                Swal.fire('Error!', 'Failed to delete tier.', 'error');
-            }
-        }
-    };
-
-    const tierColumns = [
-        { key: "name", label: "Tier Name" },
-        { key: "min_quantity", label: "Min Quantity" },
-        {
-            key: "price",
-            label: "Price",
-            render: (value) => `${currency} ${formatDecimal(value)}`
-        }
-    ];
 
     const handleSubmit = async () => {
         setLoading(true);
@@ -484,45 +410,6 @@ export const CatalogueitemDetail = () => {
                                     ? "When a lead with this item is won, the client is invoiced right away and then once per cycle automatically."
                                     : "When a lead with this item is won, it goes on a single invoice."}
                             </p>
-                        </div>
-                    )}
-
-                    {/* Price Tiers List - Only show if not new */}
-                    {!isNew && (
-                        <div className="bg-card p-6 rounded-lg border shadow-sm space-y-4">
-                            <h3 className="font-medium text-lg border-b pb-2">Volume Price Tiers</h3>
-
-                            <div className="flex gap-2 items-end bg-muted/30 p-4 rounded-md border">
-                                <div className="space-y-1 flex-1">
-                                    <Label className="text-xs">Tier Name</Label>
-                                    <Input placeholder="e.g. Wholesale" value={newTierName} onChange={(e) => setNewTierName(e.target.value)} />
-                                </div>
-                                <div className="space-y-1 w-32">
-                                    <Label className="text-xs">Min Quantity</Label>
-                                    <Input type="number" placeholder="10" value={newTierQty} onChange={(e) => setNewTierQty(e.target.value)} />
-                                </div>
-                                <div className="space-y-1 w-32">
-                                    <Label className="text-xs">Override Price</Label>
-                                    <Input type="number" step="0.01" placeholder="90.00" value={newTierPrice} onChange={(e) => setNewTierPrice(e.target.value)} />
-                                </div>
-                                <Button onClick={handleAddTier} disabled={!newTierName || !newTierQty || !newTierPrice}>
-                                    <Plus className="h-4 w-4 mr-2" /> Add Tier
-                                </Button>
-                            </div>
-
-                            <div className="border rounded-md">
-                                <Table
-                                    data={priceTiers}
-                                    columns={tierColumns}
-                                    onAskDelete={handleDeleteTier}
-                                    searchable={false}
-                                />
-                                {priceTiers.length === 0 && (
-                                    <div className="p-4 text-center text-sm text-muted-foreground">
-                                        No price tiers defined. Uses base price for all quantities.
-                                    </div>
-                                )}
-                            </div>
                         </div>
                     )}
 
