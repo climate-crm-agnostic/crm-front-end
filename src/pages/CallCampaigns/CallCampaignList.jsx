@@ -1151,7 +1151,7 @@ const CallLimitFields = ({ idPrefix, minutes, onMinutesChange, email, onEmailCha
                         {CALL_MINUTE_OPTIONS.map(m => <SelectItem key={m} value={String(m)}>{m} min max per call</SelectItem>)}
                     </SelectContent>
                 </Select>
-                <p className="text-xs text-muted-foreground">The call is ended when it reaches this time. $1 per minute of answered calls (a voicemail counts); every started minute is charged. Unanswered calls are free.</p>
+                <p className="text-xs text-muted-foreground">The call is ended when it reaches this time. $0.179 per minute, charged per connected second (a voicemail counts). Unanswered calls are free.</p>
             </div>
             <div className="space-y-2 md:col-span-2">
                 <Label htmlFor={`${idPrefix}-email`}>Escalation email</Label>

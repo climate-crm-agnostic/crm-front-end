@@ -129,7 +129,9 @@ export const AssetAssignmentDetail = () => {
         }));
     };
 
-    const handleSubmit = async () => {
+    const handleSubmit = async (returnedOn) => {
+        // Also used as an onClick handler, which passes the click event.
+        const finalReturnDate = typeof returnedOn === 'string' ? returnedOn : returnDate;
         if (!assetId) {
             setError("An asset must be selected.");
             return;
@@ -153,7 +155,7 @@ export const AssetAssignmentDetail = () => {
             const payload = {
                 asset: assetId,
                 borrow_date: borrowDate || null,
-                return_date: returnDate || null,
+                return_date: finalReturnDate || null,
                 lending_amount: lendingAmount || 1,
                 name: borrowerName,
                 email,
@@ -181,7 +183,9 @@ export const AssetAssignmentDetail = () => {
     };
 
     const handleMarkReturned = () => {
-        setReturnDate(new Date().toISOString().split('T')[0]);
+        const today = new Date().toLocaleDateString('en-CA'); // local YYYY-MM-DD
+        setReturnDate(today);
+        handleSubmit(today);
     };
 
     if (fetching) return <div className="p-10 flex justify-center">Loading...</div>;
@@ -228,7 +232,7 @@ export const AssetAssignmentDetail = () => {
                                 <h4 className="font-semibold text-amber-800 dark:text-amber-500">Asset is currently out</h4>
                                 <p className="text-sm text-amber-700/80 dark:text-amber-500/80">Marking it returned will restore the system quantity automatically.</p>
                             </div>
-                            <Button variant="outline" className="border-amber-300 dark:border-amber-500/30 hover:bg-amber-100 dark:hover:bg-amber-500/15" onClick={handleMarkReturned}>
+                            <Button variant="outline" className="border-amber-300 dark:border-amber-500/30 hover:bg-amber-100 dark:hover:bg-amber-500/15" onClick={handleMarkReturned} disabled={loading}>
                                 Mark as Returned
                             </Button>
                         </div>

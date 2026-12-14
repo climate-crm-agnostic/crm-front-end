@@ -81,7 +81,9 @@ export const QuotationDetail = () => {
                         const leadData = await getLead(leadIdFromQuery);
                         setLead(leadData);
                         setRecipientName(leadData?.name || "");
-                        setRecipientEmail(leadData?.client_attributes?.email || "");
+                        // Attribute names are tenant-defined, so look for an email value.
+                        const values = [...Object.values(leadData?.attributes || {}), ...Object.values(leadData?.client_attributes || {})];
+                        setRecipientEmail(values.find(v => typeof v === "string" && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) || "");
                     }
                 } else {
                     await fetchQuotation(id);

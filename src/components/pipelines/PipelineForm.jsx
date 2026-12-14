@@ -1,6 +1,9 @@
 import React, { useState, useEffect } from "react";
 import { useForm, useFieldArray } from "react-hook-form";
 import { createPipeline, updatePipeline } from "../../services/pipelineService";
+import { DndContext, closestCenter, PointerSensor, KeyboardSensor, useSensor, useSensors } from "@dnd-kit/core";
+import { SortableContext, useSortable, verticalListSortingStrategy, sortableKeyboardCoordinates } from "@dnd-kit/sortable";
+import { CSS } from "@dnd-kit/utilities";
 import { Plus, Trash2, Save, GripVertical, FileSignature, Check } from "lucide-react";
 
 const isReserved = (name) => {
@@ -10,6 +13,29 @@ const isReserved = (name) => {
 const isContractStage = (name) => (name || "").trim().toLowerCase() === "contract";
 
 const CONTRACT_COLOR = "#F29B6B";
+
+const SortableStageRow = ({ id, children }) => {
+    const { attributes, listeners, setNodeRef, setActivatorNodeRef, transform, transition, isDragging } = useSortable({ id });
+    return (
+        <div
+            ref={setNodeRef}
+            style={{ transform: CSS.Translate.toString(transform), transition, opacity: isDragging ? 0.45 : 1 }}
+            className="flex items-center gap-3 p-3 bg-muted/30 rounded-md border border-border group"
+        >
+            <button
+                type="button"
+                ref={setActivatorNodeRef}
+                {...attributes}
+                {...listeners}
+                className="cursor-grab active:cursor-grabbing touch-none"
+                aria-label="Drag to reorder stage"
+            >
+                <GripVertical size={16} className="text-muted-foreground" />
+            </button>
+            {children}
+        </div>
+    );
+};
 
 export const PipelineForm = ({ onPipelineSaved, initialData = null }) => {
     const [isLoading, setIsLoading] = useState(false);
@@ -48,10 +74,20 @@ export const PipelineForm = ({ onPipelineSaved, initialData = null }) => {
         }
     }, [initialData, reset]);
 
-    const { fields, append, remove } = useFieldArray({
+    const { fields, append, remove, move } = useFieldArray({
         control,
         name: "stages"
     });
+
+    const sensors = useSensors(
+        useSensor(PointerSensor, { activationConstraint: { distance: 5 } }),
+        useSensor(KeyboardSensor, { coordinateGetter: sortableKeyboardCoordinates }),
+    );
+
+    const handleDragEnd = ({ active, over }) => {
+        if (!over || active.id === over.id) return;
+        move(fields.findIndex(f => f.id === active.id), fields.findIndex(f => f.id === over.id));
+    };
 
     const onSubmit = async (data) => {
         setIsLoading(true);
@@ -120,9 +156,10 @@ export const PipelineForm = ({ onPipelineSaved, initialData = null }) => {
                     </div>
 
                     <div className="space-y-2">
+                        <DndContext sensors={sensors} collisionDetection={closestCenter} onDragEnd={handleDragEnd}>
+                        <SortableContext items={fields.map(f => f.id)} strategy={verticalListSortingStrategy}>
                         {fields.map((field, index) => (
-                            <div key={field.id} className="flex items-center gap-3 p-3 bg-muted/30 rounded-md border border-border group">
-                                <GripVertical size={16} className="text-muted-foreground cursor-move" />
+                            <SortableStageRow key={field.id} id={field.id}>
 
                                 <div className="flex-1">
                                     <input
@@ -161,8 +198,10 @@ export const PipelineForm = ({ onPipelineSaved, initialData = null }) => {
                                         <Trash2 size={16} />
                                     </button>
                                 </div>
-                            </div>
+                            </SortableStageRow>
                         ))}
+                        </SortableContext>
+                        </DndContext>
                     </div>
 
                     {/* Optional reserved "Contract" stage. On new pipelines it's
