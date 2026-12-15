@@ -20,6 +20,7 @@ import { DynamicAttributeField } from "../components/attributes/DynamicAttribute
 import { coerceAttributeValue, emptyValueFor, normalizeOptions } from "../utils/attributeTypes";
 import { FollowupModal } from "../components/followups/FollowupModal";
 import { Table } from "../components/Table";
+import { todayISO } from "@/utils/tz";
 
 export const ClientDetail = () => {
     const { id } = useParams();
@@ -43,7 +44,7 @@ export const ClientDetail = () => {
 
     // Task & Note state
     const [tasks, setTasks] = useState([]);
-    const [newTaskDate, setNewTaskDate] = useState(new Date().toISOString().split('T')[0]);
+    const [newTaskDate, setNewTaskDate] = useState(todayISO());
     const [newTaskDesc, setNewTaskDesc] = useState("");
     const [newTaskCompleted, setNewTaskCompleted] = useState(false);
     const [notes, setNotes] = useState([]);

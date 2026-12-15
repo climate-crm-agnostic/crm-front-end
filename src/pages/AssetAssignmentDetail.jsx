@@ -16,6 +16,7 @@ import { ArrowLeft } from "lucide-react";
 import { Switch } from "../components/ui/switch";
 import { DateInput } from "../components/ui/date-input";
 import { formatCount } from "@/lib/utils";
+import { todayISO } from "@/utils/tz";
 
 export const AssetAssignmentDetail = () => {
     const { id } = useParams();
@@ -72,7 +73,7 @@ export const AssetAssignmentDetail = () => {
 
                 // Default borrow date for new
                 if (isNew) {
-                    setBorrowDate(new Date().toISOString().split('T')[0]);
+                    setBorrowDate(todayISO());
                 } else {
                     await fetchItemData(id, processedData);
                 }

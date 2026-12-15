@@ -25,10 +25,10 @@ import {
     getQuotationLineItems, createQuotationLineItem, deleteQuotationLineItem,
 } from "../services/quotationService";
 import { formatDecimal } from "@/lib/utils";
+import { todayISO } from "@/utils/tz";
 
 const STATUS_OPTIONS = ["draft", "sent", "accepted", "rejected", "expired"];
 
-const todayISO = () => new Date().toISOString().split("T")[0];
 
 export const QuotationDetail = () => {
     const { id } = useParams();

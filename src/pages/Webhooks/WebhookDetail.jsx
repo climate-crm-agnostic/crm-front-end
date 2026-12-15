@@ -758,11 +758,16 @@ export const WebhookDetail = () => {
                                         </div>
 
                                         <div className="space-y-3">
-                                            {(formData.conditions || []).map((condition, index) => (
+                                            {(formData.conditions || []).map((condition, index) => {
+                                                // The API also accepts "stage" for "self.stage": show it as the listed field.
+                                                const conditionField = availableAttributes.includes(`self.${condition.field}`)
+                                                    ? `self.${condition.field}`
+                                                    : condition.field;
+                                                return (
                                                 <div key={index} className="flex gap-2 items-start">
                                                     <div className="flex-1">
                                                         <Select
-                                                            value={condition.field}
+                                                            value={conditionField}
                                                             onValueChange={(val) => handleConditionChange(index, 'field', val)}
                                                         >
                                                             <SelectTrigger>
@@ -777,7 +782,7 @@ export const WebhookDetail = () => {
                                                                 <SelectItem value="custom">Custom...</SelectItem>
                                                             </SelectContent>
                                                         </Select>
-                                                        {!availableAttributes.includes(condition.field) && condition.field !== '' && (
+                                                        {!availableAttributes.includes(conditionField) && conditionField !== '' && (
                                                             <div className="mt-1">
                                                                 <Input
                                                                     placeholder="Custom field name"
@@ -827,7 +832,8 @@ export const WebhookDetail = () => {
                                                         <Trash2 className="h-4 w-4" />
                                                     </Button>
                                                 </div>
-                                            ))}
+                                                );
+                                            })}
                                         </div>
 
                                         <Button

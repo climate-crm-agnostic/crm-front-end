@@ -15,6 +15,7 @@ import { DateInput } from "../ui/date-input";
 import { DynamicAttributeField } from "../attributes/DynamicAttributeField";
 import { coerceAttributeValue } from "../../utils/attributeTypes";
 import { Textarea } from "../ui/textarea";
+import { todayISO } from "@/utils/tz";
 
 export const ServiceModal = ({ isOpen, onClose, onServiceSaved, serviceToEdit = null, attributes = [], preSelectedClient = null }) => {
     const [loading, setLoading] = useState(false);
@@ -32,7 +33,7 @@ export const ServiceModal = ({ isOpen, onClose, onServiceSaved, serviceToEdit = 
 
     // Task state (Edit Mode Only)
     const [tasks, setTasks] = useState([]);
-    const [newTaskDate, setNewTaskDate] = useState(new Date().toISOString().split('T')[0]);
+    const [newTaskDate, setNewTaskDate] = useState(todayISO());
     const [newTaskDesc, setNewTaskDesc] = useState("");
     const [newTaskCompleted, setNewTaskCompleted] = useState(false);
 

@@ -14,6 +14,7 @@ import { Button } from "../components/ui/button";
 import { Textarea } from "../components/ui/textarea";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "../components/ui/select";
 import { ArrowLeft } from "lucide-react";
+import { todayISO } from "@/utils/tz";
 
 export const TeamDetail = () => {
     const { id } = useParams();
@@ -54,7 +55,7 @@ export const TeamDetail = () => {
                     const list = Array.isArray(allPeriods) ? allPeriods : [];
                     setPeriods(list);
                     // Default to the period containing today, else the most recent one.
-                    const today = new Date().toISOString().slice(0, 10);
+                    const today = todayISO();
                     const current = list.find(p => p.start_date <= today && today <= p.end_date) || list[0];
                     if (current) setProgressPeriodId(current.id);
                 }

@@ -7,6 +7,7 @@ import { AI_SHORT } from "@/lib/brand";
 const FEATURE_LABELS = {
     ai: AI_SHORT, webhooks: "Webhooks", inventory: "Inventory", assets: "Asset tracking",
     audit_trail: "Audit trail", stripe: "Stripe integration", max_users: "Users", max_pipelines: "Pipelines",
+    ai_calling: "AI calling", api_access: "API access",
 };
 const titleCase = (key) => key.replace(/_/g, " ").replace(/^./, (c) => c.toUpperCase());
 const labelFor = (key) => FEATURE_LABELS[key] ?? titleCase(key);

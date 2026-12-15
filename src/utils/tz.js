@@ -62,3 +62,17 @@ export const formatDateTz = (value, opts) => {
         ...(opts || {}),
     });
 };
+
+// Today's date as YYYY-MM-DD in the deployment zone. `toISOString()` gives the
+// UTC date, which is already tomorrow every evening in the Americas.
+export const todayISO = (now = new Date()) =>
+    new Intl.DateTimeFormat("en-CA", {
+        timeZone: getTimeZone(), year: "numeric", month: "2-digit", day: "2-digit",
+    }).format(now);
+
+// Default for a <input type="datetime-local">: now, as YYYY-MM-DDTHH:mm in the
+// deployment zone.
+export const nowDateTimeLocal = (now = new Date()) =>
+    `${todayISO(now)}T${new Intl.DateTimeFormat("en-GB", {
+        timeZone: getTimeZone(), hour: "2-digit", minute: "2-digit", hourCycle: "h23",
+    }).format(now)}`;

@@ -13,6 +13,7 @@ import { Textarea } from "../ui/textarea";
 import { DateInput } from "../ui/date-input";
 import { DynamicAttributeField } from "../attributes/DynamicAttributeField";
 import { coerceAttributeValue, emptyValueFor } from "../../utils/attributeTypes";
+import { todayISO } from "@/utils/tz";
 
 export const ClientModal = ({ isOpen, onClose, onClientSaved, clientToEdit = null, attributes = [] }) => {
     const [loading, setLoading] = useState(false);
@@ -28,7 +29,7 @@ export const ClientModal = ({ isOpen, onClose, onClientSaved, clientToEdit = nul
 
     // Task state (Edit Mode Only)
     const [tasks, setTasks] = useState([]);
-    const [newTaskDate, setNewTaskDate] = useState(new Date().toISOString().split('T')[0]);
+    const [newTaskDate, setNewTaskDate] = useState(todayISO());
     const [newTaskDesc, setNewTaskDesc] = useState("");
     const [newTaskCompleted, setNewTaskCompleted] = useState(false);
 
@@ -82,7 +83,7 @@ export const ClientModal = ({ isOpen, onClose, onClientSaved, clientToEdit = nul
                 setDynamicData(newDynamicData);
                 setImages([]);
                 setTasks([]);
-                setNewTaskDate(new Date().toISOString().split('T')[0]);
+                setNewTaskDate(todayISO());
                 setNewTaskDesc("");
                 setNewTaskCompleted(false);
                 setNotes([]);

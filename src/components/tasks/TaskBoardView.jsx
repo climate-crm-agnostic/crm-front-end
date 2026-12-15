@@ -2,11 +2,12 @@ import { useState } from "react";
 import { CalendarDays, Plus } from "lucide-react";
 import { Input } from "../ui/input";
 import { STATUSES } from "./taskStatus";
+import { todayISO } from "@/utils/tz";
 
 const initials = (name = "") => name.split(/\s+/).filter(Boolean).slice(0, 2).map((p) => p[0].toUpperCase()).join("") || "?";
 
 const TaskCard = ({ task, onOpen, onDragStart }) => {
-    const overdue = task.status !== "done" && task.due_date && task.due_date < new Date().toISOString().slice(0, 10);
+    const overdue = task.status !== "done" && task.due_date && task.due_date < todayISO();
     return (
         <article
             draggable

@@ -36,6 +36,7 @@ import { DateInput } from "../components/ui/date-input";
 import { formatDate } from "../utils/date";
 import { formatDateTime } from "../utils/tz";
 import { formatDecimal } from "@/lib/utils";
+import { todayISO, nowDateTimeLocal } from "@/utils/tz";
 
 export const InvoiceDetail = () => {
     const { id } = useParams();
@@ -53,8 +54,8 @@ export const InvoiceDetail = () => {
     const [clientId, setClientId] = useState("");
     const [contactId, setContactId] = useState("");
     const [status, setStatus] = useState("draft");
-    const [issueDate, setIssueDate] = useState(new Date().toISOString().split('T')[0]);
-    const [dueDate, setDueDate] = useState(new Date().toISOString().split('T')[0]);
+    const [issueDate, setIssueDate] = useState(todayISO());
+    const [dueDate, setDueDate] = useState(todayISO());
     const [currency, setCurrency] = useState("USD");
     const [notesText, setNotesText] = useState("");
     const [discount, setDiscount] = useState("0.00");
@@ -81,7 +82,7 @@ export const InvoiceDetail = () => {
 
     // Tasks & Notes List
     const [tasks, setTasks] = useState([]);
-    const [newTaskDate, setNewTaskDate] = useState(new Date().toISOString().split('T')[0]);
+    const [newTaskDate, setNewTaskDate] = useState(todayISO());
     const [newTaskDesc, setNewTaskDesc] = useState("");
     const [newTaskCompleted, setNewTaskCompleted] = useState(false);
     const [notesList, setNotesList] = useState([]);
@@ -102,7 +103,7 @@ export const InvoiceDetail = () => {
     const [payments, setPayments] = useState([]);
     const [newPaymentAmount, setNewPaymentAmount] = useState("");
     const [newPaymentMethod, setNewPaymentMethod] = useState("bank_transfer");
-    const [newPaymentDate, setNewPaymentDate] = useState(new Date().toISOString().slice(0, 16)); // YYYY-MM-DDTHH:mm
+    const [newPaymentDate, setNewPaymentDate] = useState(() => nowDateTimeLocal()); // YYYY-MM-DDTHH:mm
     const [newPaymentRef, setNewPaymentRef] = useState("");
     const [newPaymentNotes, setNewPaymentNotes] = useState("");
 
@@ -222,8 +223,8 @@ export const InvoiceDetail = () => {
         setClientId(data.client ? (typeof data.client === 'object' ? String(data.client.id) : String(data.client)) : "none");
         setContactId(data.contact ? (typeof data.contact === 'object' ? String(data.contact.id) : String(data.contact)) : "none");
         setStatus(data.status || "draft");
-        setIssueDate(data.issue_date || new Date().toISOString().split('T')[0]);
-        setDueDate(data.due_date || new Date().toISOString().split('T')[0]);
+        setIssueDate(data.issue_date || todayISO());
+        setDueDate(data.due_date || todayISO());
         setCurrency(data.currency || "USD");
         setNotesText(data.notes || "");
         setDiscount(data.discount || "0.00");

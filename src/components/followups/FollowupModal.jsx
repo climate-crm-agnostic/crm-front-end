@@ -9,6 +9,7 @@ import { Textarea } from "../ui/textarea";
 import { DateInput } from "../ui/date-input";
 import { DynamicAttributeField } from "../attributes/DynamicAttributeField";
 import { coerceAttributeValue, emptyValueFor, normalizeOptions } from "../../utils/attributeTypes";
+import { todayISO } from "@/utils/tz";
 
 export const FollowupModal = ({ isOpen, onClose, onFollowupSaved, followupToEdit = null, serviceId }) => {
     const { user } = useAuth();
@@ -18,7 +19,7 @@ export const FollowupModal = ({ isOpen, onClose, onFollowupSaved, followupToEdit
     // Model fields: type, follow_up_date, comment
     // Model fields: follow_up_date, comment, attributes
     // Type is removed
-    const [followUpDate, setFollowUpDate] = useState(new Date().toISOString().split('T')[0]);
+    const [followUpDate, setFollowUpDate] = useState(todayISO());
     const [comment, setComment] = useState("");
 
     // Dynamic attributes
@@ -70,11 +71,11 @@ export const FollowupModal = ({ isOpen, onClose, onFollowupSaved, followupToEdit
 
             if (followupToEdit) {
                 // Handle extraction of YYYY-MM-DD from DateTime string if necessary
-                const dateVal = followupToEdit.follow_up_date ? followupToEdit.follow_up_date.split('T')[0] : new Date().toISOString().split('T')[0];
+                const dateVal = followupToEdit.follow_up_date ? followupToEdit.follow_up_date.split('T')[0] : todayISO();
                 setFollowUpDate(dateVal);
                 setComment(followupToEdit.comment || "");
             } else {
-                setFollowUpDate(new Date().toISOString().split('T')[0]);
+                setFollowUpDate(todayISO());
                 setComment("");
                 setFormData({});
             }

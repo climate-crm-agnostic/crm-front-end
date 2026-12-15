@@ -18,6 +18,7 @@ import { CreditsCard } from "@/components/dashboard/CreditsCard";
 import { getAICredits } from "@/services/aiService";
 import { formatCount } from "@/lib/utils";
 import { AI_ASK, AI_PATH } from "@/lib/brand";
+import { todayISO } from "@/utils/tz";
 
 const fetchCount = async (endpoint) => {
     const res = await fetch(`${API_URL}/${endpoint}/?page_size=1`, { headers: getHeaders() });
@@ -264,7 +265,7 @@ const TaskCalendar = ({ tasks, navigate }) => {
         return { dayNum, dateStr, tasks: dayTasks };
     });
 
-    const todayStr = today.toISOString().slice(0, 10);
+    const todayStr = todayISO();
     const selectedTasks = selectedDay ? tasks.filter(t => normalizeDate(t.date) === selectedDay) : [];
 
     return (
@@ -426,7 +427,7 @@ export const Dashboard = () => {
         if (!canSeeGoals) { setGoalLoading(false); return; }
         (async () => {
             try {
-                const today = new Date().toISOString().slice(0, 10);
+                const today = todayISO();
                 const periods = await getPeriods();
                 const current = (Array.isArray(periods) ? periods : []).find((p) => p.start_date <= today && today <= p.end_date);
                 if (!current) return;

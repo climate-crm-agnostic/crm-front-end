@@ -70,10 +70,9 @@ export const Periods = () => {
         setGenerating(true);
         try {
             for (let month = 0; month < 12; month++) {
-                const start = new Date(year, month, 1);
                 const end = new Date(year, month + 1, 0);
-                const startStr = start.toISOString().split('T')[0];
-                const endStr = end.toISOString().split('T')[0];
+                const startStr = `${year}-${String(month + 1).padStart(2, '0')}-01`;
+                const endStr = `${year}-${String(month + 1).padStart(2, '0')}-${String(end.getDate()).padStart(2, '0')}`;
                 await createPeriod({ name: `${MONTH_NAMES[month]} ${year}`, start_date: startStr, end_date: endStr });
             }
             await loadPeriods();

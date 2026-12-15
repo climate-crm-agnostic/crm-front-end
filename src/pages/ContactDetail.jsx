@@ -17,6 +17,7 @@ import { Switch } from "../components/ui/switch";
 import { DateInput } from "../components/ui/date-input";
 import { DynamicAttributeField } from "../components/attributes/DynamicAttributeField";
 import { coerceAttributeValue, emptyValueFor, normalizeOptions } from "../utils/attributeTypes";
+import { todayISO } from "@/utils/tz";
 
 export const ContactDetail = () => {
     const { id } = useParams();
@@ -46,7 +47,7 @@ export const ContactDetail = () => {
 
     // Task & Note state
     const [tasks, setTasks] = useState([]);
-    const [newTaskDate, setNewTaskDate] = useState(new Date().toISOString().split('T')[0]);
+    const [newTaskDate, setNewTaskDate] = useState(todayISO());
     const [newTaskDesc, setNewTaskDesc] = useState("");
     const [newTaskCompleted, setNewTaskCompleted] = useState(false);
     const [notes, setNotes] = useState([]);

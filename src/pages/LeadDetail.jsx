@@ -37,6 +37,7 @@ import { StageStepper } from "../components/leads/StageStepper";
 import { LeadSummaryCard } from "../components/leads/LeadSummaryCard";
 import Swal from "sweetalert2";
 import { formatDecimal } from "@/lib/utils";
+import { todayISO } from "@/utils/tz";
 
 export const LeadDetail = () => {
     const { id } = useParams();
@@ -100,7 +101,7 @@ export const LeadDetail = () => {
 
     // Task state
     const [tasks, setTasks] = useState([]);
-    const [newTaskDate, setNewTaskDate] = useState(new Date().toISOString().split('T')[0]);
+    const [newTaskDate, setNewTaskDate] = useState(todayISO());
     const [newTaskDesc, setNewTaskDesc] = useState("");
     const [newTaskCompleted, setNewTaskCompleted] = useState(false);
 

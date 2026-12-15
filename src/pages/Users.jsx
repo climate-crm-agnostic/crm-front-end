@@ -4,6 +4,7 @@ import { UserPlus, Users as UsersIcon } from "lucide-react";
 import { PageHeader } from "@/components/PageHeader";
 import { Button } from "@/components/ui/button";
 import { Table } from "@/components/Table";
+import { formatDateTz } from "@/utils/tz";
 import Swal from "sweetalert2";
 import { getUsers, deactivateUser, activateUser, resetUserPassword, deleteUser } from "@/services/userService";
 
@@ -92,8 +93,8 @@ export const Users = () => {
         { key: "username", label: "Username" },
         { key: "email", label: "Email" },
         { key: "group", label: "Role" },
-        { key: "is_active", label: "Status" },
-        { key: "date_joined", label: "Joined" },
+        { key: "is_active", label: "Status", render: (value) => (value ? "Active" : "Inactive") },
+        { key: "date_joined", label: "Joined", render: (value) => formatDateTz(value) },
     ];
 
     return (
