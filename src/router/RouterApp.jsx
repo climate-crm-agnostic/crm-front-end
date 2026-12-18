@@ -40,6 +40,7 @@ import { WebhookList } from "../pages/Webhooks/WebhookList";
 import { WebhookDetail } from "../pages/Webhooks/WebhookDetail";
 import { ApiGuide } from "../pages/ApiGuide";
 import { Faq } from "../pages/Faq";
+import { Education } from "../pages/Education";
 import { Dashboard } from "../pages/Dashboard";
 import { Users } from "../pages/Users";
 import { UserDetail } from "../pages/UserDetail";
@@ -182,6 +183,7 @@ export const RouterApp = () => {
                 <Route path="event/new" element={<PermissionGuard requiredPermission="app.add_event"><FeatureGate feature="events"><EventCreate /></FeatureGate></PermissionGuard>} />
                 <Route path="event/:id" element={<PermissionGuard requiredPermission="app.view_event"><FeatureGate feature="events"><EventDetail /></FeatureGate></PermissionGuard>} />
                 <Route path="my-info" element={<MyInfo />} />
+                <Route path="education" element={<Education />} />
                 <Route path="integrations" element={<PermissionGuard requireSuperuser><Integrations /></PermissionGuard>} />
                 <Route path="lead-reassignment" element={<PermissionGuard requireSuperuser><LeadReassignment /></PermissionGuard>} />
             </Route>

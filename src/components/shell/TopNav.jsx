@@ -1,6 +1,6 @@
 import { useLayoutEffect, useRef, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { Bell, ChevronDown, Moon, Plus, Search, Sun } from "lucide-react";
+import { Bell, ChevronDown, GraduationCap, Moon, Plus, Search, Sun } from "lucide-react";
 import {
     DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
@@ -33,7 +33,7 @@ const NEW_ITEMS = [
 ];
 
 const routeLabels = {
-    "/apidocs": "API Docs", "/faq": "FAQ", "/plan-expired": "Plan",
+    "/apidocs": "API Docs", "/faq": "FAQ", "/plan-expired": "Plan", "/education": "Education",
     [AI_PATH]: AI_SHORT,    // Intelligence is not a menu hub, so its top bar needs a title of its own
 };
 
@@ -174,6 +174,10 @@ export function TopNav({ onOpenSearch }) {
             <button type="button" onClick={onOpenSearch} aria-label="Search pages" className={`grid h-10 w-10 place-items-center 2xl:hidden ${searchBox}`}>
                 <Search className="size-[18px]" strokeWidth={2.2} />
             </button>
+
+            <Link to="/education" aria-label="Education: tutorials and videos" title="Education" aria-current={pathname.startsWith("/education") ? "page" : undefined} className="grid h-10 w-10 place-items-center rounded-full bg-[color-mix(in_srgb,#60d805_18%,transparent)] text-[var(--secondary-text)] outline-none transition-colors hover:bg-[color-mix(in_srgb,#60d805_30%,transparent)] focus-visible:ring-2 focus-visible:ring-ring">
+                <GraduationCap className="size-[18px]" strokeWidth={2.2} />
+            </Link>
 
             <button type="button" onClick={() => setTheme(isDark ? "light" : "dark")} aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"} title={isDark ? "Light mode" : "Dark mode"} className="grid h-10 w-10 cursor-pointer place-items-center rounded-full bg-[color-mix(in_srgb,#60d805_18%,transparent)] text-[var(--secondary-text)] outline-none transition-colors hover:bg-[color-mix(in_srgb,#60d805_30%,transparent)] focus-visible:ring-2 focus-visible:ring-ring">
                 {isDark ? <Sun className="size-[18px]" strokeWidth={2.2} /> : <Moon className="size-[18px]" strokeWidth={2.2} />}
