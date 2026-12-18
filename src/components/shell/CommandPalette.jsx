@@ -36,6 +36,18 @@ export function CommandPalette({ open, onOpenChange }) {
                         </CommandGroup>
                     );
                 })}
+                <CommandGroup heading="Help">
+                    {[{ title: "Education", url: "/education", icon: "GraduationCap", keywords: "tutorials videos learn training" },
+                      { title: "FAQ", url: "/faq", icon: "Sparkles", keywords: "questions help" }].map((item) => {
+                        const Icon = iconFor(item.icon);
+                        return (
+                            <CommandItem key={item.url} value={`Help ${item.title} ${item.keywords}`} onSelect={() => go(item.url)} className="cursor-pointer gap-2">
+                                <Icon className="size-4" />
+                                {item.title}
+                            </CommandItem>
+                        );
+                    })}
+                </CommandGroup>
                 {canUseChett && (
                     <CommandGroup heading="Assistant">
                         <CommandItem value="Assistant Intelligence CodeX Academy AI ask" onSelect={() => go(AI_PATH)} className="cursor-pointer gap-2">
